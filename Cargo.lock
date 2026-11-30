@@ -3220,6 +3220,7 @@ dependencies = [
  "qdrant-client",
  "sentinel-core",
  "sentinel-index",
+ "sentinel-ingest",
  "serde",
  "serde_json",
  "thiserror 1.0.69",

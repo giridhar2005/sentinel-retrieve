@@ -20,7 +20,7 @@ async fn main() {
         std::env::var("SENTINEL_COLLECTION").unwrap_or_else(|_| "sentinel_docs".to_string());
 
     let qdrant_url =
-        std::env::var("QDRANT_URL").unwrap_or_else(|_| "http://localhost:6333".to_string());
+        std::env::var("QDRANT_URL").unwrap_or_else(|_| "http://localhost:6334".to_string());
 
     let client = match Qdrant::from_url(&qdrant_url).build() {
         Ok(c) => Arc::new(c),

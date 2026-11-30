@@ -21,3 +21,4 @@ workspace = true
 
 [dev-dependencies]
 criterion = { workspace = true }
+sentinel-ingest = { path = "../sentinel-ingest" }

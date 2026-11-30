@@ -26,7 +26,7 @@ services:
     environment:
       SENTINEL_COLLECTION: sentinel_docs
       SENTINEL_BIND: "0.0.0.0:8080"
-      QDRANT_URL: "http://qdrant:6333"
+      QDRANT_URL: "http://qdrant:6334"
       RUST_LOG: "sentinel_server=info,tower_http=debug"
     depends_on:
       qdrant:

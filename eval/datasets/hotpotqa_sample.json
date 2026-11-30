@@ -1,5 +1,12 @@
 [
   {
+    "question": "vector database",
+    "tenant_id": "test-tenant",
+    "relevant_ids": [
+      "PointId { point_id_options: Some(Uuid(\"f9d54522-d4ab-439e-a909-2e03a557c6ab\")) }"
+    ]
+  },
+  {
     "question": "What is the relationship between Paris and Shakespeare in the context of question 1?",
     "tenant_id": "default",
     "relevant_ids": []
