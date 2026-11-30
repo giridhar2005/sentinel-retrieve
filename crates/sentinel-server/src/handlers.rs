@@ -20,6 +20,11 @@ pub struct AppState {
     pub collection: String,
 }
 
+/// `GET /` - Web UI Console
+pub async fn ui() -> impl IntoResponse {
+    axum::response::Html(include_str!("../static/index.html"))
+}
+
 /// `GET /api/v1/health`
 pub async fn health() -> impl IntoResponse {
     Json(HealthResponse {
