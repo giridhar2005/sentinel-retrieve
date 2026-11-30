@@ -17,6 +17,7 @@ pulldown-cmark = { workspace = true }
 csv = { workspace = true }
 
 [dev-dependencies]
+criterion = { workspace = true }
 proptest = { workspace = true }
 
 [lints]

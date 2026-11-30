@@ -58,7 +58,10 @@ impl IngestionPipeline {
     ///
     /// # Errors
     /// Returns [`IngestError`] if pipeline workers fail.
-    pub async fn process_batch(&self, documents: Vec<Document>) -> IngestResult<(Vec<Chunk>, IngestionStats)> {
+    pub async fn process_batch(
+        &self,
+        documents: Vec<Document>,
+    ) -> IngestResult<(Vec<Chunk>, IngestionStats)> {
         let (tx, rx) = mpsc::channel::<Document>(self.config.channel_capacity);
         let (chunk_tx, mut chunk_rx) = mpsc::channel::<Vec<Chunk>>(self.config.channel_capacity);
 

@@ -1,0 +1,5 @@
+[
+  {"question": "What river flows through the city where the author of '1984' was born?", "tenant_id": "default", "relevant_ids": []},
+  {"question": "Compare the populations of Tokyo and Delhi.", "tenant_id": "default", "relevant_ids": []},
+  {"question": "Why does gradient descent converge slowly on ill-conditioned problems?", "tenant_id": "default", "relevant_ids": []}
+]

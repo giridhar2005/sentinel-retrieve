@@ -43,7 +43,10 @@ impl TenantId {
             )));
         }
 
-        if !trimmed.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_') {
+        if !trimmed
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+        {
             return Err(CoreError::InvalidTenantId(format!(
                 "Tenant ID '{trimmed}' contains invalid characters (allowed: [a-zA-Z0-9_-])"
             )));

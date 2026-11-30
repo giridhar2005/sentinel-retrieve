@@ -66,7 +66,11 @@ impl ReciprocalRankFusion {
             .collect();
 
         // Sort descending by fused score
-        fused.sort_by(|a, b| b.score.partial_cmp(&a.score).unwrap_or(std::cmp::Ordering::Equal));
+        fused.sort_by(|a, b| {
+            b.score
+                .partial_cmp(&a.score)
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
         fused
     }
 }

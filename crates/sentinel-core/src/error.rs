@@ -40,6 +40,9 @@ mod tests {
         assert_eq!(err.to_string(), "Invalid tenant ID: ");
 
         let span_err = CoreError::InvalidSpan { start: 10, end: 5 };
-        assert_eq!(span_err.to_string(), "Invalid byte span: start 10 exceeds end 5");
+        assert_eq!(
+            span_err.to_string(),
+            "Invalid byte span: start 10 exceeds end 5"
+        );
     }
 }

@@ -63,14 +63,11 @@ impl<'a> RetrievalEngine<'a> {
         )]);
 
         // Dense vector search
-        let dense_search = SearchPointsBuilder::new(
-            self.collection_name.to_string(),
-            query_dense,
-            options.limit,
-        )
-        .vector_name(SchemaManager::DENSE_VECTOR_NAME.to_string())
-        .filter(tenant_filter.clone())
-        .with_payload(true);
+        let dense_search =
+            SearchPointsBuilder::new(self.collection_name.to_string(), query_dense, options.limit)
+                .vector_name(SchemaManager::DENSE_VECTOR_NAME.to_string())
+                .filter(tenant_filter.clone())
+                .with_payload(true);
 
         let response = self
             .client

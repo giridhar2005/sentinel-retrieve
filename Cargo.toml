@@ -5,6 +5,11 @@ members = [
     "crates/sentinel-ingest",
     "crates/sentinel-index",
     "crates/sentinel-retrieval",
+    "crates/sentinel-guard",
+    "crates/sentinel-agent",
+    "crates/sentinel-context",
+    "crates/sentinel-mcp",
+    "crates/sentinel-server",
 ]
 
 [workspace.package]
@@ -30,6 +35,7 @@ csv = "1.3.0"
 proptest = "1.5.0"
 qdrant-client = "1.12.0"
 fastembed = "4.4.0"
+criterion = { version = "0.5", features = ["html_reports"] }
 
 [workspace.lints.cargo]
 unused_workspace_dependencies = "allow"

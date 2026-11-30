@@ -149,7 +149,10 @@ impl Chunker for RecursiveChunker {
             } else {
                 if !current_text.is_empty() {
                     let byte_end = (current_byte_start + current_text.len()).min(content.len());
-                    let line_start = content[..current_byte_start.min(content.len())].lines().count().max(1);
+                    let line_start = content[..current_byte_start.min(content.len())]
+                        .lines()
+                        .count()
+                        .max(1);
                     let line_end = content[..byte_end].lines().count().max(line_start);
                     let span = ByteSpan::new(current_byte_start, byte_end, line_start, line_end)?;
                     let tokens = (current_text.split_whitespace().count() * 4) / 3;
@@ -171,9 +174,17 @@ impl Chunker for RecursiveChunker {
 
         if !current_text.is_empty() {
             let byte_end = (current_byte_start + current_text.len()).min(content.len());
-            let line_start = content[..current_byte_start.min(content.len())].lines().count().max(1);
+            let line_start = content[..current_byte_start.min(content.len())]
+                .lines()
+                .count()
+                .max(1);
             let line_end = content[..byte_end].lines().count().max(line_start);
-            let span = ByteSpan::new(current_byte_start.min(byte_end), byte_end, line_start, line_end)?;
+            let span = ByteSpan::new(
+                current_byte_start.min(byte_end),
+                byte_end,
+                line_start,
+                line_end,
+            )?;
             let tokens = (current_text.split_whitespace().count() * 4) / 3;
 
             chunks.push(Chunk::new(
@@ -219,7 +230,8 @@ mod tests {
     #[test]
     fn test_recursive_chunker_paragraphs() {
         let tenant = TenantId::new("test-tenant").unwrap();
-        let text = "Paragraph one with some text.\n\nParagraph two with more details.\n\nParagraph three.";
+        let text =
+            "Paragraph one with some text.\n\nParagraph two with more details.\n\nParagraph three.";
         let doc = Document::new(tenant, "doc.md", "file:///doc.md", text);
 
         let chunker = RecursiveChunker::new(45, 0).unwrap();

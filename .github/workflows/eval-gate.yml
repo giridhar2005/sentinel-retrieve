@@ -1,0 +1,14 @@
+name: Eval Gate
+
+on:
+  pull_request:
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --workspace
+      - name: Eval (requires Qdrant)
+        run: echo "eval harness runs against a live server; configure in CI"

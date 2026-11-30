@@ -11,6 +11,4 @@ pub mod error;
 pub mod types;
 
 pub use error::{CoreError, CoreResult};
-pub use types::{
-    ByteSpan, Chunk, ChunkId, Document, DocumentId, Metadata, TenantId,
-};
+pub use types::{ByteSpan, Chunk, ChunkId, Document, DocumentId, Metadata, TenantId};

@@ -79,16 +79,9 @@ impl<'a> PointIndexer<'a> {
             );
 
             let mut vectors_map = HashMap::new();
-            vectors_map.insert(
-                SchemaManager::DENSE_VECTOR_NAME.to_string(),
-                dense_vec,
-            );
+            vectors_map.insert(SchemaManager::DENSE_VECTOR_NAME.to_string(), dense_vec);
 
-            points.push(PointStruct::new(
-                chunk.id.to_string(),
-                vectors_map,
-                payload,
-            ));
+            points.push(PointStruct::new(chunk.id.to_string(), vectors_map, payload));
         }
 
         let builder = UpsertPointsBuilder::new(self.collection_name.to_string(), points);

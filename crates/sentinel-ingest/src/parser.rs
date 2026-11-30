@@ -132,10 +132,7 @@ impl DocumentParser for CsvParser {
             "format".to_string(),
             serde_json::Value::String("csv".to_string()),
         );
-        metadata.insert(
-            "row_count".to_string(),
-            serde_json::Value::from(row_count),
-        );
+        metadata.insert("row_count".to_string(), serde_json::Value::from(row_count));
 
         Ok(ParsedContent {
             content: formatted_rows.join("\n"),
@@ -180,6 +177,8 @@ mod tests {
         let parsed = parser.parse(csv_data).unwrap();
 
         assert_eq!(parsed.metadata.get("row_count").unwrap(), 2);
-        assert!(parsed.content.contains("name: Alice | role: Engineer | level: L5"));
+        assert!(parsed
+            .content
+            .contains("name: Alice | role: Engineer | level: L5"));
     }
 }
