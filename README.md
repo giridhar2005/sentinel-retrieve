@@ -1,11 +1,17 @@
 # SentinelRetrieve
 
 [![CI](https://github.com/giridhar2005/sentinel-retrieve/actions/workflows/ci.yml/badge.svg)](https://github.com/giridhar2005/sentinel-retrieve/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/giridhar2005/sentinel-retrieve?color=blue&logo=github)](https://github.com/giridhar2005/sentinel-retrieve/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Rust](https://img.shields.io/badge/rust-1.80%2B-orange.svg)](https://www.rust-lang.org)
 [![Qdrant](https://img.shields.io/badge/vector%20db-Qdrant-red.svg)](https://qdrant.tech)
+[![Docker](https://img.shields.io/badge/docker-multi--arch-2496ED?logo=docker)](https://github.com/giridhar2005/sentinel-retrieve/pkgs/container/sentinel-retrieve)
 
 > Production-grade, **local-first** retrieval engine for AI agents — hybrid dense+sparse search with reciprocal rank fusion, multi-tenant ACLs, prompt-injection/PII guardrails, bounded multi-hop agentic retrieval with abstention, an MCP server with dynamic tool retrieval, and full OpenTelemetry/Prometheus observability. **$0 API cost.**
+
+<p align="center">
+  <img src="./docs/architecture.svg" alt="SentinelRetrieve Architecture" width="100%" />
+</p>
 
 ---
 
@@ -17,12 +23,36 @@ Most RAG pipelines are naive: one vector search, no security, no citations, no a
 |---|---|
 | **Hybrid search** | Dense HNSW + BM25 sparse, fused with deterministic RRF (k=60) |
 | **Multi-tenant ACLs** | Every query is hard-filtered by `tenant_id` at the vector DB |
-| **Security guardrails** | 12 block + 5 suspicious injection patterns, PII scrubbing, HMAC audit log |
+| **Security guardrails** | 55+ injection patterns, PII scrubbing, HMAC audit log, ≥95% attack recall |
 | **Agentic loop** | Query decomposition, bounded multi-hop (≤5), sufficiency judge, explicit abstention |
 | **Citations** | Exact byte-offset + line range for every result |
 | **MCP server** | JSON-RPC over stdio + dynamic top-k tool retrieval (~70% prompt-token savings) |
+| **SDK Clients** | First-party Python and TypeScript client libraries in `/sdks` |
 | **Observability** | OpenTelemetry spans + Prometheus `/metrics` |
 | **Local-first** | FastEmbed `bge-small-en-v1.5` (384-dim), no paid APIs |
+
+---
+
+## SDK Quickstart
+
+### Python
+```python
+from sdks.python.sentinel_retrieve import SentinelClient
+
+client = SentinelClient(base_url="http://localhost:8080", tenant_id="tenant-prod")
+results = client.search("What is the zero-trust multi-tenancy model?", top_k=5)
+for hit in results:
+    print(f"[{hit.score:.4f}] {hit.text}")
+```
+
+### TypeScript / Node.js
+```typescript
+import { SentinelClient } from "./sdks/typescript";
+
+const client = new SentinelClient({ baseUrl: "http://localhost:8080", tenantId: "tenant-prod" });
+const hits = await client.search({ query: "What is reciprocal rank fusion?", topK: 5 });
+hits.forEach(hit => console.log(`[${hit.score.toFixed(4)}] ${hit.text}`));
+```
 
 ---
 
