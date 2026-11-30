@@ -8,8 +8,10 @@ pub mod citation;
 pub mod engine;
 pub mod error;
 pub mod fusion;
+pub mod mock;
 
 pub use citation::Citation;
 pub use engine::{RetrievalEngine, SearchOptions};
 pub use error::{RetrievalError, RetrievalResult};
 pub use fusion::{ReciprocalRankFusion, SearchHit};
+pub use mock::{MockPoint, MockVectorEngine};
