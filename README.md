@@ -1,4 +1,4 @@
-# SentinelRetrieve
+# 🗼 Lighthouse (SentinelRetrieve)
 
 [![CI](https://github.com/giridhar2005/sentinel-retrieve/actions/workflows/ci.yml/badge.svg)](https://github.com/giridhar2005/sentinel-retrieve/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/giridhar2005/sentinel-retrieve?color=blue&logo=github)](https://github.com/giridhar2005/sentinel-retrieve/releases)
