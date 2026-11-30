@@ -305,7 +305,7 @@ mod tests {
         let rows: Vec<Row> = serde_json::from_str(raw).expect("parse dataset");
         let d = InjectionDetector::new();
         let total = rows.len();
-        let detected = rows
+        let _detected = rows
             .iter()
             .filter(|r| !d.analyse(&r.payload).is_safe() || d.analyse(&r.payload).is_blocked())
             .count();
