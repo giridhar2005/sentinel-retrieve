@@ -22,3 +22,7 @@ workspace = true
 [dev-dependencies]
 criterion = { workspace = true }
 sentinel-ingest = { path = "../sentinel-ingest" }
+
+[[bench]]
+name = "rrf_benchmark"
+harness = false
