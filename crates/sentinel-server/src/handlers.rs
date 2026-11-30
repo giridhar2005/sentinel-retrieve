@@ -1,12 +1,21 @@
 //! Route handlers.
 
 use axum::{extract::State, http::StatusCode, response::IntoResponse, Json};
+use qdrant_client::Qdrant;
+use sentinel_core::TenantId;
+use sentinel_index::DenseEmbedder;
+use sentinel_retrieval::{RetrievalEngine, SearchOptions};
+use std::sync::Arc;
 
 use crate::models::{HealthResponse, SearchRequest, SearchResponse, SearchResult};
 
-/// Shared application state (placeholder — wired to real clients in `main`).
+/// Shared application state.
 #[derive(Clone)]
 pub struct AppState {
+    /// Qdrant client.
+    pub client: Arc<Qdrant>,
+    /// Dense embedder.
+    pub embedder: Arc<DenseEmbedder>,
     /// Qdrant collection name.
     pub collection: String,
 }
@@ -20,15 +29,10 @@ pub async fn health() -> impl IntoResponse {
 }
 
 /// `POST /api/v1/search`
-///
-/// In a full deployment this handler receives an `Arc<AppState>` with a live
-/// `RetrievalEngine`. The stub returns a 503 with a helpful message so the
-/// server can be exercised without a Qdrant instance.
 pub async fn search(
-    State(_state): State<AppState>,
+    State(state): State<AppState>,
     Json(req): Json<SearchRequest>,
 ) -> impl IntoResponse {
-    // Guard: empty query
     if req.query.trim().is_empty() {
         return (
             StatusCode::BAD_REQUEST,
@@ -36,8 +40,6 @@ pub async fn search(
         )
             .into_response();
     }
-
-    // Guard: empty tenant
     if req.tenant_id.trim().is_empty() {
         return (
             StatusCode::BAD_REQUEST,
@@ -46,27 +48,52 @@ pub async fn search(
             .into_response();
     }
 
-    // Stub response — real implementation calls sentinel-retrieval
-    let results: Vec<SearchResult> = vec![SearchResult {
-        id: "stub-id".to_string(),
-        score: 0.0,
-        text: "Connect a live Qdrant instance and wire RetrievalEngine to activate search."
-            .to_string(),
-        citation: None,
-    }];
+    let tenant = match TenantId::new(&req.tenant_id) {
+        Ok(t) => t,
+        Err(e) => {
+            return (
+                StatusCode::BAD_REQUEST,
+                Json(serde_json::json!({"error": format!("{e}")})),
+            )
+                .into_response();
+        }
+    };
 
-    let count = results.len();
-    Json(SearchResponse {
-        results,
-        count,
-        query: req.query,
-    })
-    .into_response()
+    let engine = RetrievalEngine::new(&state.client, &state.collection, &state.embedder);
+    let opts = SearchOptions {
+        limit: req.k.max(1),
+        ..Default::default()
+    };
+
+    match engine.search(&tenant, &req.query, &opts).await {
+        Ok(hits) => {
+            let results: Vec<SearchResult> = hits
+                .into_iter()
+                .map(|h| SearchResult {
+                    id: h.id,
+                    score: h.score,
+                    text: h.text,
+                    citation: h.span_str,
+                })
+                .collect();
+            let count = results.len();
+            Json(SearchResponse {
+                results,
+                count,
+                query: req.query,
+            })
+            .into_response()
+        }
+        Err(e) => (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            Json(serde_json::json!({"error": format!("{e}")})),
+        )
+            .into_response(),
+    }
 }
 
-/// `GET /metrics` — Prometheus text exposition stub.
+/// `GET /metrics`
 pub async fn metrics() -> impl IntoResponse {
-    // A real implementation would use `prometheus` or `metrics-exporter-prometheus`.
     let body = "# HELP sentinel_requests_total Total search requests\n\
                 # TYPE sentinel_requests_total counter\n\
                 sentinel_requests_total 0\n";

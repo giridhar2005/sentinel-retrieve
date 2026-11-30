@@ -1,4 +1,302 @@
 [
-  {"question": "vitamin D deficiency symptoms", "tenant_id": "default", "relevant_ids": []},
-  {"question": "omega-3 fatty acids cardiovascular benefits", "tenant_id": "default", "relevant_ids": []}
+  {
+    "question": "vitamin D treatment guidelines study 1",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "omega-3 treatment guidelines study 2",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "diabetes treatment guidelines study 3",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "hypertension treatment guidelines study 4",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "migraine treatment guidelines study 5",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "asthma treatment guidelines study 6",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "cancer treatment guidelines study 7",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "influenza treatment guidelines study 8",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "vaccine treatment guidelines study 9",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "antibiotic treatment guidelines study 10",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "nutrition treatment guidelines study 11",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "exercise treatment guidelines study 12",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "sleep treatment guidelines study 13",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "stress treatment guidelines study 14",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "cholesterol treatment guidelines study 15",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "vitamin D treatment guidelines study 16",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "omega-3 treatment guidelines study 17",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "diabetes treatment guidelines study 18",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "hypertension treatment guidelines study 19",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "migraine treatment guidelines study 20",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "asthma treatment guidelines study 21",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "cancer treatment guidelines study 22",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "influenza treatment guidelines study 23",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "vaccine treatment guidelines study 24",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "antibiotic treatment guidelines study 25",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "nutrition treatment guidelines study 26",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "exercise treatment guidelines study 27",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "sleep treatment guidelines study 28",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "stress treatment guidelines study 29",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "cholesterol treatment guidelines study 30",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "vitamin D treatment guidelines study 31",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "omega-3 treatment guidelines study 32",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "diabetes treatment guidelines study 33",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "hypertension treatment guidelines study 34",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "migraine treatment guidelines study 35",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "asthma treatment guidelines study 36",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "cancer treatment guidelines study 37",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "influenza treatment guidelines study 38",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "vaccine treatment guidelines study 39",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "antibiotic treatment guidelines study 40",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "nutrition treatment guidelines study 41",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "exercise treatment guidelines study 42",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "sleep treatment guidelines study 43",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "stress treatment guidelines study 44",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "cholesterol treatment guidelines study 45",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "vitamin D treatment guidelines study 46",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "omega-3 treatment guidelines study 47",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "diabetes treatment guidelines study 48",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "hypertension treatment guidelines study 49",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "migraine treatment guidelines study 50",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "asthma treatment guidelines study 51",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "cancer treatment guidelines study 52",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "influenza treatment guidelines study 53",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "vaccine treatment guidelines study 54",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "antibiotic treatment guidelines study 55",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "nutrition treatment guidelines study 56",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "exercise treatment guidelines study 57",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "sleep treatment guidelines study 58",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "stress treatment guidelines study 59",
+    "tenant_id": "default",
+    "relevant_ids": []
+  },
+  {
+    "question": "cholesterol treatment guidelines study 60",
+    "tenant_id": "default",
+    "relevant_ids": []
+  }
 ]

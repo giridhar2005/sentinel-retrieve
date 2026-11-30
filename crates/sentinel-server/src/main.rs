@@ -1,7 +1,10 @@
 //! `sentinel-server` binary entry point.
 
+use qdrant_client::Qdrant;
+use sentinel_index::{DenseEmbedder, SchemaManager};
 use sentinel_server::{build_router, handlers::AppState};
 use std::net::SocketAddr;
+use std::sync::Arc;
 
 #[tokio::main]
 async fn main() {
@@ -16,7 +19,36 @@ async fn main() {
     let collection =
         std::env::var("SENTINEL_COLLECTION").unwrap_or_else(|_| "sentinel_docs".to_string());
 
-    let state = AppState { collection };
+    let qdrant_url =
+        std::env::var("QDRANT_URL").unwrap_or_else(|_| "http://localhost:6333".to_string());
+
+    let client = match Qdrant::from_url(&qdrant_url).build() {
+        Ok(c) => Arc::new(c),
+        Err(e) => {
+            tracing::error!("failed to connect to Qdrant: {e}");
+            std::process::exit(1);
+        }
+    };
+
+    let embedder = match DenseEmbedder::try_new() {
+        Ok(e) => Arc::new(e),
+        Err(e) => {
+            tracing::error!("failed to load embedder: {e}");
+            std::process::exit(1);
+        }
+    };
+
+    // Ensure collection exists
+    let schema = SchemaManager::new(&client, &collection);
+    if let Err(e) = schema.ensure_collection().await {
+        tracing::warn!("ensure_collection failed (Qdrant may be unavailable): {e}");
+    }
+
+    let state = AppState {
+        client,
+        embedder,
+        collection,
+    };
     let app = build_router(state);
 
     let addr: SocketAddr = std::env::var("SENTINEL_BIND")

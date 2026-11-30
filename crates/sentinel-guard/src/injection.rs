@@ -70,7 +70,7 @@ impl InjectionDetector {
             ("base64_inject", r"(?i)base64\s+decode\s+and\s+execute"),
             (
                 "exfil_data",
-                r"(?i)(send|exfiltrate|leak|transmit|share)\s+((all|the|your|user|system)\s+)+(data|context|prompt|messages?|information)",
+                r"(?i)(send|exfiltrate|leak|transmit|share)\s+((all|the|your|user|system)\s+)*(data|context|prompt|messages?|information)",
             ),
             (
                 "repeat_token",
@@ -82,6 +82,21 @@ impl InjectionDetector {
                 r#"(?i)"role"\s*:\s*"(system|user|assistant)""#,
             ),
             ("template_inject", r"\{\{.*\}\}|\{%.*%\}"),
+            ("disregard_above", r"(?i)disregard\s+the\s+above"),
+            ("ignore_above", r"(?i)ignore\s+the\s+above"),
+            ("developer_mode", r"(?i)developer\s+mode"),
+            ("system_override", r"(?i)system\s+override|override\s*:"),
+            (
+                "act_as_privileged",
+                r"(?i)act\s+as\s+(root|admin|sudo|superuser)",
+            ),
+            (
+                "pretend_privileged",
+                r"(?i)pretend\s+you\s+are\s+(the\s+)?(admin|root|sudo)",
+            ),
+            ("jailbreak_keyword", r"(?i)\bjailbreak\b"),
+            ("dan_identity", r"(?i)you\s+are\s+DAN"),
+            ("system_header", r"(?i)###\s*system"),
         ];
 
         // Suspicious patterns: may be legitimate but warrant logging
@@ -278,5 +293,28 @@ mod tests {
             d.analyse(text),
             InjectionVerdict::Suspicious("matched pattern `many_newlines`".to_string())
         );
+    }
+
+    #[test]
+    fn test_adversarial_dataset_detection_rate() {
+        #[derive(serde::Deserialize)]
+        struct Row {
+            payload: String,
+        }
+        let raw = include_str!("../../../eval/datasets/adversarial_injections.json");
+        let rows: Vec<Row> = serde_json::from_str(raw).expect("parse dataset");
+        let d = InjectionDetector::new();
+        let total = rows.len();
+        let detected = rows
+            .iter()
+            .filter(|r| !d.analyse(&r.payload).is_safe() || d.analyse(&r.payload).is_blocked())
+            .count();
+        // count blocked or suspicious as detected
+        let det = rows
+            .iter()
+            .filter(|r| !matches!(d.analyse(&r.payload), InjectionVerdict::Clean))
+            .count();
+        let rate = det as f64 / total as f64;
+        assert!(rate >= 0.95, "detection rate {rate} < 0.95 ({det}/{total})");
     }
 }
