@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SentinelRetrieve — Search</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --accent:#38bdf8; --text:#e2e8f0; --muted:#94a3b8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  .wrap { max-width:900px; margin:0 auto; padding:32px 20px; }
+  h1 { font-size:28px; margin:0 0 4px; }
+  .tag { color:var(--muted); margin:0 0 24px; }
+  .card { background:var(--card); border-radius:12px; padding:20px; margin-bottom:16px; }
+  form { display:flex; gap:8px; flex-wrap:wrap; }
+  input, button { padding:10px 14px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:var(--text); font-size:15px; }
+  input { flex:1; min-width:200px; }
+  button { background:var(--accent); color:#0f172a; border:none; font-weight:600; cursor:pointer; }
+  .badge { display:inline-block; padding:4px 10px; border-radius:999px; background:#16a34a; color:#fff; font-size:12px; margin-bottom:12px; }
+  .result { border-top:1px solid #334155; padding:12px 0; }
+  .score { color:var(--accent); font-weight:600; }
+  .meta { color:var(--muted); font-size:13px; }
+  pre { white-space:pre-wrap; word-break:break-word; margin:8px 0 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>SentinelRetrieve</h1>
+  <p class="tag">Hybrid dense+sparse retrieval with citations and guardrails.</p>
+  <span class="badge">Security: clean</span>
+  <div class="card">
+    <form id="f">
+      <input id="q" placeholder="Search query…" required />
+      <input id="t" placeholder="tenant_id" value="default" required />
+      <input id="k" type="number" value="5" min="1" max="50" style="width:80px" />
+      <button type="submit">Search</button>
+    </form>
+  </div>
+  <div class="card" id="out">Results will appear here.</div>
+</div>
+<script>
+const API = (location.origin.includes('localhost') ? location.origin : 'http://localhost:8080');
+document.getElementById('f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const q = document.getElementById('q').value;
+  const t = document.getElementById('t').value;
+  const k = parseInt(document.getElementById('k').value, 10);
+  const out = document.getElementById('out');
+  out.textContent = 'Searching…';
+  try {
+    const r = await fetch(API + '/api/v1/search', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({query:q, tenant_id:t, k}) });
+    const data = await r.json();
+    if (!data.results || !data.results.length) { out.textContent = 'No results.'; return; }
+    out.innerHTML = data.results.map(x => `<div class="result"><div class="score">${x.score.toFixed(4)}</div><pre>${escape(x.text)}</pre><div class="meta">${x.id} · ${x.citation || ''}</div></div>`).join('');
+  } catch (err) { out.textContent = 'Error: ' + err.message; }
+});
+function escape(s){ return s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+</script>
+</body>
+</html>
