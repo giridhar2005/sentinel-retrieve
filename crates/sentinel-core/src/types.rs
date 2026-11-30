@@ -299,7 +299,7 @@ mod tests {
     fn test_byte_span_validation() {
         let span = ByteSpan::new(10, 25, 2, 3);
         assert!(span.is_ok());
-        let span = span.unwrap();
+        let span = span.expect("valid span");
         assert_eq!(span.len(), 15);
         assert!(!span.is_empty());
 
@@ -309,7 +309,7 @@ mod tests {
 
     #[test]
     fn test_document_and_chunk_creation() {
-        let tenant = TenantId::new("team-alpha").unwrap();
+        let tenant = TenantId::new("team-alpha").expect("valid tenant");
         let doc = Document::new(
             tenant.clone(),
             "Architecture.md",
@@ -317,7 +317,7 @@ mod tests {
             "Line 1\nLine 2\nLine 3",
         );
 
-        let span = ByteSpan::new(0, 6, 1, 1).unwrap();
+        let span = ByteSpan::new(0, 6, 1, 1).expect("valid span");
         let chunk = Chunk::new(doc.id, tenant, 0, "Line 1", span, 2);
 
         assert_eq!(chunk.document_id, doc.id);

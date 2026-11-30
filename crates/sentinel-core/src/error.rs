@@ -36,7 +36,7 @@ mod tests {
 
     #[test]
     fn test_core_error_display() {
-        let err = CoreError::InvalidTenantId("".to_string());
+        let err = CoreError::InvalidTenantId(String::new());
         assert_eq!(err.to_string(), "Invalid tenant ID: ");
 
         let span_err = CoreError::InvalidSpan { start: 10, end: 5 };
