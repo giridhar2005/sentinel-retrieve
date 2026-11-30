@@ -10,6 +10,7 @@ members = [
     "crates/sentinel-context",
     "crates/sentinel-mcp",
     "crates/sentinel-server",
+    "crates/sentinel-cli",
 ]
 
 [workspace.package]

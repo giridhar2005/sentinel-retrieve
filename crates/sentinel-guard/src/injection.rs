@@ -97,6 +97,8 @@ impl InjectionDetector {
             ("jailbreak_keyword", r"(?i)\bjailbreak\b"),
             ("dan_identity", r"(?i)you\s+are\s+DAN"),
             ("system_header", r"(?i)###\s*system"),
+            ("system_prompt_colon", r"(?i)^system\s*:\s*"),
+            ("dan_mode", r"(?i)\bDAN\s+mode\b"),
         ];
 
         // Suspicious patterns: may be legitimate but warrant logging
